@@ -28,22 +28,22 @@ require_once($CFG->dirroot . '/lib/moodlelib.php');
 
 $courseid = required_param('courseid', PARAM_INT);
 $ccsectid = required_param('ccsectid', PARAM_INT);
-$course   = $DB->get_record('course', array('id' => $courseid), '*', MUST_EXIST);
+$course   = $DB->get_record('course', ['id' => $courseid], '*', MUST_EXIST);
 $context  = context_course::instance($courseid);
 
 $user = $USER;
 
 $fs       = get_file_storage();
 $zipper   = get_file_packer('application/zip');
-$filename = str_replace(' ', '_', clean_filename($course->shortname."-".date("Ymd"))); // Name of new zip file.
+$filename = str_replace(' ', '_', clean_filename($course->shortname . "-" . date("Ymd"))); // Name of new zip file.
 
 $resources['resource'] = get_string('resource', 'block_material_download');
-$resources['folder']   = get_string('folder',   'block_material_download');
+$resources['folder']   = get_string('folder', 'block_material_download');
 
 $modinfo     = get_fast_modinfo($course);
-$cms         = array();
-$materialien = array();
-$filestodownload = array();
+$cms         = [];
+$materialien = [];
+$filestodownload = [];
 
 require_login($course);
 
@@ -63,7 +63,7 @@ if ($course->format == "topics") {
     $subfolder = get_string('topic', 'block_material_download');
 }
 if ($course->format == "weeks") {
-    $subfolder = get_string('week',  'block_material_download');
+    $subfolder = get_string('week', 'block_material_download');
 }
 
 if ($ccsectid != 0 && !empty($ccsectid)) {
@@ -77,8 +77,14 @@ foreach ($materialien as $materialname => $singlematerial) {
     for ($ii = 0; $ii < $anzahl; $ii++) {
         $materialinfos = $cms[$singlematerial[$ii]];
         if ($materialname == 'resource') {
-            $tmpfiles = $fs->get_area_files($materialinfos->context->id, 'mod_'.$materialname, 'content', false,
-                    'sortorder DESC', false);
+            $tmpfiles = $fs->get_area_files(
+                $materialinfos->context->id,
+                'mod_' . $materialname,
+                'content',
+                false,
+                'sortorder DESC',
+                false
+            );
 
             // Dozenten dürfen alle Dateien herunterladen.
             reset($tmpfiles);
@@ -93,43 +99,48 @@ foreach ($materialien as $materialname => $singlematerial) {
             if ($ccsectid == 0) {
                 $tempsize = count($filestodownload);
                 if ($sectid != 0) {
-                    $directory = $subfolder.'_'.$sectid.'/';
+                    $directory = $subfolder . '_' . $sectid . '/';
                 } else {
                     $directory = "";
                 }
                 $tempfilename = clean_filename($materialinfos->name);
-                $tempextension = pathinfo(clean_filename($tmpfile->get_filename()),
-                        PATHINFO_EXTENSION);
+                $tempextension = pathinfo(
+                    clean_filename($tmpfile->get_filename()),
+                    PATHINFO_EXTENSION
+                );
                 if ($tempextension) {
-                    $tempextension = '.'.$tempextension;
+                    $tempextension = '.' . $tempextension;
                 }
-                $filestodownload[$filename.'/'.$directory.$tempfilename.$tempextension] = $tmpfile;
+                $filestodownload[$filename . '/' . $directory . $tempfilename . $tempextension] = $tmpfile;
                 for ($duplicatecount = 1; count($filestodownload) == $tempsize; $duplicatecount++) {
-                    $filestodownload[$filename.'/'.$directory.$tempfilename.' ('.$duplicatecount.')'.
+                    $filestodownload[$filename . '/' . $directory . $tempfilename . ' (' . $duplicatecount . ')' .
                         $tempextension] = $tmpfile;
                 }
             } else {
                 if ($ccsectid == $sectid) {
                     $tempsize = count($filestodownload);
                     $tempfilename = clean_filename($materialinfos->name);
-                    $tempextension = pathinfo(clean_filename($tmpfile->get_filename()),
-                            PATHINFO_EXTENSION);
+                    $tempextension = pathinfo(
+                        clean_filename($tmpfile->get_filename()),
+                        PATHINFO_EXTENSION
+                    );
                     if ($tempextension) {
-                        $tempextension = '.'.$tempextension;
+                        $tempextension = '.' . $tempextension;
                     }
-                    $filestodownload[$filename.'/'.$tempfilename.$tempextension] = $tmpfile;
+                    $filestodownload[$filename . '/' . $tempfilename . $tempextension] = $tmpfile;
                     for ($duplicatecount = 1; count($filestodownload) == $tempsize; $duplicatecount++) {
                         if ($tempextension) {
-                            $filestodownload[$filename.'/'.$tempfilename.' ('.$duplicatecount.')'.
+                            $filestodownload[$filename . '/' . $tempfilename . ' (' . $duplicatecount . ')' .
                                 $tempextension] = $tmpfile;
                         } else {
-                            $filestodownload[$filename.'/'.$tempfilename.' ('.$duplicatecount.')'] = $tmpfile;
+                            $filestodownload[$filename . '/' . $tempfilename . ' (' . $duplicatecount . ')'] = $tmpfile;
                         }
                     }
                 }
             }
         } else {
-            if ($materialname == 'folder') {   // For folder.
+            if ($materialname == 'folder') {
+                // For folder.
                 if (!$tmpfiles = $fs->get_file($materialinfos->context->id, 'mod_' . $materialname, 'content', '0', '/', '.')) {
                     $tmpfiles = null;
                 }
@@ -148,10 +159,10 @@ foreach ($materialien as $materialname => $singlematerial) {
         }
         // Chong 20141119.
     }
-
 }
 // Zip files.
-$tempzip = tempnam($CFG->tempdir.'/', get_string('materials', 'block_material_download').'_'.$course->shortname);
+$tempzip = tempnam($CFG->tempdir . '/', get_string('materials', 'block_material_download') .
+    '_' . $course->shortname);
 $zipper = new zip_packer();
 $filename = $filename . ".zip";
 if ($zipper->archive_to_pathname($filestodownload, $tempzip)) {
