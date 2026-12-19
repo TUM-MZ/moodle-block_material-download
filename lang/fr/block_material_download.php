@@ -22,20 +22,20 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-$string['pluginname']        = 'Bloc téléchargement matériel';
-$string['material_download'] = 'Téléchargement matériel';
-$string['resource']       = 'fichier';
-$string['resources']       = 'fichiers';
-$string['resource2']      = 'Fichier(s)';
-$string['folder']         = 'dossier';
-$string['folders']         = 'dossiers';
-$string['no_file_exist']  = 'Aucun fichier disponible, ajoutez-en à votre cours';
+$string['choose']         = 'Choisir&hellip;';
 $string['download_files'] = 'Télécharger tous les fichiers';
-$string['materials']      = 'Matériaux';
+$string['folder']         = 'dossier';
 $string['folder2']        = 'Dossier(s)';
+$string['folders']         = 'dossiers';
+$string['from']           = 'de';
+$string['material_download'] = 'Téléchargement matériel';
+$string['material_download:addinstance'] = 'Télécharger tous les fichiers';
+$string['materials']      = 'Matériaux';
+$string['no_file_exist']  = 'Aucun fichier disponible, ajoutez-en à votre cours';
+$string['pluginname']        = 'Bloc téléchargement matériel';
+$string['resource']       = 'fichier';
+$string['resource2']      = 'Fichier(s)';
+$string['resources']       = 'fichiers';
+$string['section'] = 'partie';
 $string['topic']          = 'Thématique';
 $string['week']           = 'Hebdomadaire';
-$string['choose']         = 'Choisir&hellip;';
-$string['from']           = 'de';
-$string['section'] = 'partie';
-$string['material_download:addinstance'] = 'Télécharger tous les fichiers';

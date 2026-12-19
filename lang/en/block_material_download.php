@@ -22,20 +22,20 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-$string['pluginname']        = 'Download Materials block';
-$string['material_download'] = 'Download materials';
-$string['resource']       = 'file';
-$string['resources']      = 'files';
-$string['resource2']      = 'File(s)';
-$string['folder']         = 'folder';
-$string['folders']         = 'folders';
-$string['no_file_exist']  = 'No files available, add some to your course';
+$string['choose']         = 'Please choose&hellip;';
 $string['download_files'] = 'Download all files';
-$string['materials']      = 'Materials';
+$string['folder']         = 'folder';
 $string['folder2']        = 'Folder(s)';
+$string['folders']         = 'folders';
+$string['from']           = 'from';
+$string['material_download'] = 'Download materials';
+$string['material_download:addinstance'] = 'Download course materials';
+$string['materials']      = 'Materials';
+$string['no_file_exist']  = 'No files available, add some to your course';
+$string['pluginname']        = 'Download Materials block';
+$string['resource']       = 'file';
+$string['resource2']      = 'File(s)';
+$string['resources']      = 'files';
+$string['section'] = 'section';
 $string['topic']          = 'Topic';
 $string['week']           = 'Week';
-$string['choose']         = 'Please choose&hellip;';
-$string['from']           = 'from';
-$string['section'] = 'section';
-$string['material_download:addinstance'] = 'Download course materials';

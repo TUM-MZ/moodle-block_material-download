@@ -22,17 +22,21 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-defined('MOODLE_INTERNAL') || die;
-
+/**
+ * Download Materials block.
+ *
+ * @package    block_material_download
+ * @copyright  2013 onwards Paola Frignani, TH Ingolstadt
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class block_material_download extends block_base {
-
     /**
      * Returns the last N words from the passed string
      * @param string $text  The original text to analyse
      * @param int $numwords  (OPTIONAL) The number of words to return, default 1
      * @return string
      */
-    public function getlastwordsstr($text, $numwords=1) {
+    public function getlastwordsstr($text, $numwords = 1) {
         $nonwordchars = ':;,.?![](){}*';
         $result = '';
         $words = explode(' ', $text);
@@ -49,19 +53,26 @@ class block_material_download extends block_base {
         return $result;
     }
 
+    /**
+     * Initialise the block.
+     *
+     * @return void
+     * @throws coding_exception
+     */
     public function init() {
         $this->title = get_string('material_download', 'block_material_download');
     }
 
+    #[\Override]
     public function get_content() {
-        global $DB, $CFG, $OUTPUT, $COURSE, $PAGE;
+        global $DB, $CFG, $COURSE;
         require_once("$CFG->libdir/resourcelib.php");
 
         if ($this->content !== null) {
             return $this->content;
         }
 
-        $this->content = new stdClass;
+        $this->content = new stdClass();
         $resources['resource'] = get_string('resource', 'block_material_download');
         $resources['folder'] = get_string('folder', 'block_material_download');
 
@@ -108,7 +119,7 @@ class block_material_download extends block_base {
             }
         }
 
-        $downloadlink = array();
+        $downloadlink = [];
 
         $sqlchk = "SELECT cm.id FROM {course_modules} cm INNER JOIN {modules} m ON m.id = cm.module
                  WHERE cm.course = '" . $COURSE->id .
@@ -116,13 +127,15 @@ class block_material_download extends block_base {
         $modules = $DB->get_records_sql($sqlchk);
         foreach ($modules as $module) {
             $checkid = $module->id;
-            $sqlsec = "SELECT * FROM {course_sections} cs WHERE cs.course = ? AND ".
+            $sqlsec = "SELECT * FROM {course_sections} cs WHERE cs.course = ? AND " .
                     "( cs.sequence LIKE ? OR cs.sequence LIKE ? OR cs.sequence LIKE ? OR cs.sequence = ? ) LIMIT 1";
-            $rowsec = $DB->get_records_sql($sqlsec, array($COURSE->id, $checkid . ",%", '%,' . $checkid . ',%', '%,' .
-                $checkid, $checkid));
+            $rowsec = $DB->get_records_sql(
+                $sqlsec,
+                [$COURSE->id, $checkid . ",%", '%,' . $checkid . ',%', '%,' . $checkid, $checkid]
+            );
 
             foreach ($rowsec as $row) {
-                if (!empty($row->section) OR ($row->section == 0)) {
+                if (!empty($row->section) || ($row->section == 0)) {
                     $sectid = $row->section;
                     $downloadlink[$sectid] = $row->name;
                 }
@@ -145,20 +158,21 @@ class block_material_download extends block_base {
                 } else if ($COURSE->format == "topics") {
                     $optionprefix = $prefix . get_string('section0name', 'format_topics');
                 } else {
-                    $optionprefix = $prefix . get_string('section', 'block_material_download') .' 0';
+                    $optionprefix = $prefix . get_string('section', 'block_material_download') . ' 0';
                 }
             } else {
                 if ($COURSE->format == "weeks") {
-                    $optionprefix = $prefix . get_string('week', 'block_material_download') .' ';
+                    $optionprefix = $prefix . get_string('week', 'block_material_download') . ' ';
                 } else if ($COURSE->format == "topics") {
-                    $optionprefix = $prefix . get_string('topic', 'block_material_download') .' ';
+                    $optionprefix = $prefix . get_string('topic', 'block_material_download') . ' ';
                 } else {
-                    $optionprefix = $prefix . get_string('section', 'block_material_download') .' ';
+                    $optionprefix = $prefix . get_string('section', 'block_material_download') . ' ';
                 }
             }
             // Add title to option if there is long form of the section title.
             if ($text) {
-                $title = ' title="' . $text .'" ';
+                $text = format_string($text); // Filter the texts.
+                $title = ' title="' . $text . '" ';
                 if (strlen($text) <= 35) {
                     $text = $text;
                 } else if (preg_match('/\s/', $text)) {
@@ -185,26 +199,25 @@ class block_material_download extends block_base {
             $this->content->text = $meldung;
             $this->content->footer .= '
                     <form onsubmit="this.action = document.getElementById(\'filename\').value">
-                        <select id="filename">
+                        <select id="filename" class="form-select singleselect">
                             <option value="#">' . get_string('choose', 'block_material_download') . '</option>
                             ' . $showlink . '
-                            <option value="' . $CFG->wwwroot .'/blocks/material_download/download_materialien.php?courseid=' .
+                            <option value="' . $CFG->wwwroot . '/blocks/material_download/download_materialien.php?courseid=' .
                                 ($COURSE->id) . '&ccsectid=0">' . get_string('download_files', 'block_material_download') .
                                 '</option>
                         </select>
                        <input type = "button" value = "' . get_string('download', 'moodle') .
-                           '" onclick="window.location.href=document.getElementById(\'filename\').value" />
+                           '" class="btn btn-secondary mt-1" onclick="' .
+                           'window.location.href=document.getElementById(\'filename\').value" />
                    </form>';
         } else {
-            $this->content->text = $PAGE->user_is_editing() ? get_string('no_file_exist', 'block_material_download') : '';
+            $this->content->text = $this->page->user_is_editing() ? get_string('no_file_exist', 'block_material_download') : '';
         }
         return $this->content;
     }
 
+    #[\Override]
     public function applicable_formats() {
-        return array('my' => false, 'course-view' => true, 'course-view-social' => true);
+        return ['my' => false, 'course-view' => true, 'course-view-social' => true];
     }
-
 }
-
-

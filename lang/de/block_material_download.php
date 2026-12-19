@@ -22,20 +22,20 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-$string['pluginname']        = 'Download Materialien Block';
-$string['material_download'] = 'Download Materialien';
-$string['resource']       = 'Datei';
-$string['resources']       = 'Dateien';
-$string['resource2']      = 'Datei(en)';
-$string['folder']         = 'Verzeichnis';
-$string['folders']         = 'Verzeichnisse';
-$string['no_file_exist']  = 'Keine Dateien vorhanden, fügen Sie einige zu Ihrem Kurs';
+$string['choose']         = 'Bitte wählen Sie aus&hellip;';
 $string['download_files'] = 'Alle Dateien downloaden';
-$string['materials']      = 'Materialien';
+$string['folder']         = 'Verzeichnis';
 $string['folder2']        = 'Verzeichnis(se)';
+$string['folders']         = 'Verzeichnisse';
+$string['from']           = 'von';
+$string['material_download'] = 'Download Materialien';
+$string['material_download:addinstance'] = 'Kursinhalte herunterladen';
+$string['materials']      = 'Materialien';
+$string['no_file_exist']  = 'Keine Dateien vorhanden, fügen Sie einige zu Ihrem Kurs';
+$string['pluginname']        = 'Download Materialien Block';
+$string['resource']       = 'Datei';
+$string['resource2']      = 'Datei(en)';
+$string['resources']       = 'Dateien';
+$string['section'] = 'Abschnitt';
 $string['topic']          = 'Thema';
 $string['week']           = 'Woche';
-$string['choose']         = 'Bitte wählen Sie aus&hellip;';
-$string['from']           = 'von';
-$string['section'] = 'Abschnitt';
-$string['material_download:addinstance'] = 'Kursinhalte herunterladen';
